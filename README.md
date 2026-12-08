@@ -2,6 +2,8 @@
 
 Le portfolio de mes applis : une grille d'accueil, puis l'univers de chaque appli avec sa vidéo, ses captures et ses couleurs.
 
+**[Ouvrir le portfolio](https://funappi.github.io/Portfolio/)**
+
 Le site est fait en HTML, CSS et JavaScript, sans dépendance ni étape de build. Il suffit de le servir tel quel.
 
 ## Modifier le contenu
@@ -38,11 +40,9 @@ Ensuite, passe `media` à `"real"` dans `js/data.js`. Si tu changes les captures
 
 ## Mettre en ligne sur GitHub Pages
 
-1. Crée un dépôt nommé exactement `funappi.github.io` dans l'organisation funappi.
-2. Pousse le contenu de ce dossier à la racine du dépôt.
-3. Dans *Settings > Pages*, choisis la branche `main` et le dossier `/ (root)`.
+Le site est publié depuis ce dépôt (`funappi/Portfolio`) : dans *Settings > Pages*, branche `main`, dossier `/ (root)`. Chaque push sur `main` le met à jour.
 
-Le site sera à l'adresse `https://funappi.github.io/`.
+Il est en ligne à l'adresse https://funappi.github.io/Portfolio/.
 
 ## Effets
 
