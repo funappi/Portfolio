@@ -6,13 +6,24 @@ Le portfolio de mes applis : une grille d'accueil, puis l'univers de chaque appl
 
 Le site est fait en HTML, CSS et JavaScript, sans dépendance ni étape de build. Il suffit de le servir tel quel.
 
-## Modifier le contenu
+## Ajouter un projet avec l'éditeur
+
+L'éditeur privé est à l'adresse https://funappi.github.io/Portfolio/editeur/ (lien volontairement absent du site, page non indexée).
+
+1. Au premier passage, colle une clé GitHub *fine-grained* (la page explique comment la créer : organisation `funappi`, dépôt `Portfolio`, *Contents : Read and write*). Elle reste uniquement dans ton navigateur ; « Oublier la clé » l'efface.
+2. **+ Nouveau**, puis choisis un dépôt dans la liste ou colle son lien et clique **Pré-remplir** : nom, description, lien du site, technos, licence et captures du README.
+3. Ajoute ou remplace l'icône, la vidéo (MP4) et les captures avec les boutons ou en glissant les fichiers depuis l'explorateur. Les images sont réduites dans le navigateur et l'affiche est tirée de la vidéo.
+4. Écris en français, puis **FR → EN** propose l'anglais avec ta clé Groq (menu « Clés »).
+5. **Disposition de la grille** : glisse les cases, choisis leur taille, ou **Mélanger** jusqu'à ce que ça te plaise. La grille ne laisse jamais de trou, sur ordinateur comme sur téléphone (`js/layout.js`).
+6. **Aperçu de la fiche**, puis **Enregistrer et publier** : un seul commit sur `main`, le site se met à jour en 1 à 2 minutes. Tant que tu n'as pas publié, un brouillon est gardé dans le navigateur.
+
+## Modifier le contenu à la main
 
 Tout le texte est dans `js/data.js` :
 
 - `SITE.email` et `SITE.linkedin` : remplis-les pour qu'ils s'affichent dans le contact.
 - `APPS` : une entrée par appli (nom, textes FR/EN, couleurs, technos, liens, taille de la case dans la grille).
-  - `size` : `big` (2×2), `wide` (2×1), `tall` (1×2) ou `sm` (1×1).
+  - `size` : `big` (2×2), `wide` (2×1), `tall` (1×2) ou `sm` (1×1). L'ordre des entrées est l'ordre de la grille ; si une taille laisserait un trou, la case est déplacée ou ajustée automatiquement.
   - `colors` : `[fond profond, couleur principale, couleur 2, couleur 3]`. Elles colorent le bokeh et l'univers de l'appli.
   - `media` : `real` (vraie vidéo), `preview` (montage de captures en attendant une vidéo) ou `none` (rien encore).
   - `effort` (1 à 10), `start` (date de début) et `useful` (1 à 10) : servent aux tris « Plus chronophage », « Plus récent » et « Plus utile ».

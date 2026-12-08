@@ -140,7 +140,16 @@
       });
     });
     grid.addEventListener("pointerleave", () => { if (!state.current) homeLook(); });
+    layoutGrid();
   }
+
+  /* Place les cases sans trou, sur ordinateur comme sur téléphone (voir js/layout.js) */
+  let gridCols = 0;
+  function layoutGrid() {
+    gridCols = Layout.colsOf(grid);
+    Layout.apply(grid, $$(".tile", grid), seq().map((a) => a.size), gridCols);
+  }
+  addEventListener("resize", () => { if (Layout.colsOf(grid) !== gridCols) layoutGrid(); }, { passive: true });
 
   function renderFoot() {
     const links = [`<a href="${SITE.github}" target="_blank" rel="noopener">${ICONS.gh}GitHub</a>`];
