@@ -49,4 +49,14 @@ Il est en ligne à l'adresse https://funappi.github.io/Portfolio/.
 - Mode **Max** : bokeh WebGL, curseur personnalisé, carte 3D qui suit la souris, cases floues qui deviennent nettes au survol.
 - Mode **Léger** : bokeh en CSS, sans curseur ni inclinaison. Il s'active tout seul sur téléphone, sur écran tactile ou si l'appareil demande moins d'animations. Le bouton « Effets » permet de changer à tout moment.
 
-Polices : Inter et Inter Display (licence SIL Open Font License), hébergées avec le site.
+Polices : Inter et Inter Display (licence SIL Open Font License 1.1, texte dans [`fonts/OFL.txt`](fonts/OFL.txt)), hébergées avec le site.
+
+## Licence
+
+Ce projet est distribué sous la licence [PolyForm Noncommercial 1.0.0](LICENSE) : utilisation, modification et partage libres pour tout **usage non commercial**.
+
+**Usage commercial : contacte-moi pour une licence séparée** — [Funappi](https://github.com/funappi).
+
+Les polices du dossier `fonts/` gardent leur propre licence (SIL Open Font License 1.1).
+
+Made by [Funappi](https://github.com/orgs/funappi/repositories)
