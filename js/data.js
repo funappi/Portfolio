@@ -253,15 +253,21 @@ window.APPS = [
     challenge: null
   },
   {
-    id: "walkman", effort: 5, start: "2026-10-18", useful: 5, name: "Walkman", size: "sm", repo: "",
-    live: "", status: "wip", media: "none",
-    colors: ["#0c1f1e", "#ff9a3d", "#2dd4bf", "#ffe3c4"],
-    platforms: [], pills: [],
-    tech: [], license: "",
-    floats: [],
-    tagline: { fr: "Projet en cours", en: "Work in progress" },
-    desc: { fr: "", en: "" },
-    challenge: null
+    id: "walkman", effort: 5, start: "2026-10-18", useful: 5, name: "Walkman", size: "sm", repo: "Walkman",
+    live: "", status: "live", media: "preview",
+    colors: ["#1c120c", "#f08a24", "#c2452d", "#f6e9c8"],
+    platforms: ["desktop", "phone"], pills: ["ai", "noaccount"],
+    tech: ["Python", "Tkinter", "yt-dlp", "FFmpeg", "Gemini", "JavaScript"], license: "PolyForm NC",
+    floats: [2, 3],
+    tagline: { fr: "Ta liste de morceaux, en MP3 d'un coup", en: "Your track list, turned into MP3s in one go" },
+    desc: {
+      fr: "On colle une liste de titres, on choisit MP3 ou MP4, et Walkman télécharge tout avec yt-dlp, écarte les mauvaises versions et explique chaque échec. Un QR code ouvre la même chose sur le téléphone, et une capture de playlist peut devenir une liste. Habillage de vieille cassette à double bobine.",
+      en: "Paste a list of titles, pick MP3 or MP4, and Walkman downloads everything with yt-dlp, skips the wrong versions and explains every failure. A QR code opens the same thing on your phone, and a playlist screenshot can become a list. Styled as an old two-reel cassette."
+    },
+    challenge: {
+      fr: "Faire arriver les fichiers directement sur le téléphone, sans rien y installer, avec un petit serveur protégé par un QR code à usage de session.",
+      en: "Getting the files straight onto the phone with nothing to install, through a small server protected by a per-session QR code."
+    }
   },
   {
     id: "boussole", effort: 8, start: "2026-10-27", useful: 8, name: "Boussole", size: "sm", repo: "",
