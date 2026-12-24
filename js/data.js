@@ -8,7 +8,7 @@ window.SITE = {
 
 window.UI = {
   fr: {
-    intro: "Onze applis que j'ai conçues et codées. Choisis-en une pour entrer dans son univers.",
+    intro: "Treize applis que j'ai conçues et codées. Choisis-en une pour entrer dans son univers.",
     skip: "Passer l'intro",
     all: "Toutes les applis",
     prev: "Appli précédente",
@@ -39,7 +39,7 @@ window.UI = {
     metric: { effort: "Effort", useful: "Utilité" }
   },
   en: {
-    intro: "Eleven apps I designed and built. Pick one to step into its world.",
+    intro: "Thirteen apps I designed and built. Pick one to step into its world.",
     skip: "Skip intro",
     all: "All apps",
     prev: "Previous app",
@@ -120,16 +120,50 @@ window.APPS = [
     }
   },
   {
+    id: "watchlist", effort: 6, start: "2026-12-22", useful: 8, name: "Watchlist", size: "tall", repo: "watchlist",
+    live: "https://funappi.github.io/watchlist/", status: "live", media: "real",
+    colors: ["#140c24", "#ffd479", "#e0563f", "#8a5cff"],
+    platforms: ["phone", "desktop"], pills: ["install", "noaccount", "sync"],
+    tech: ["HTML", "CSS", "JavaScript", "PWA", "AniList", "TVmaze"], license: "",
+    floats: [2, 4, 5],
+    tagline: { fr: "Tes animés, séries et films, à l'épisode près", en: "Your anime, shows and films, down to the episode" },
+    desc: {
+      fr: "Tous tes titres rangés par genre, avec la saison et l'épisode en grand. Un appui et l'épisode est noté. L'appli vérifie en ligne ce qui est en diffusion ou annoncé, et une roue choisit pour toi quand tu ne sais pas quoi regarder.",
+      en: "All your titles sorted by genre, with season and episode in big type. One tap logs an episode. The app checks online what's airing or announced, and a wheel picks for you when you can't decide."
+    },
+    challenge: {
+      fr: "Garder le PC et le téléphone à jour sans serveur : tout passe par un fichier privé que l'extension Autoplay peut aussi remplir.",
+      en: "Keeping PC and phone in sync without a server: everything goes through one private file, which the Autoplay extension can fill in too."
+    }
+  },
+  {
+    id: "compteur", effort: 5, start: "2026-12-04", useful: 7, name: "Compteur de points", size: "tall", repo: "compteur-de-point",
+    live: "https://funappi.github.io/compteur-de-point/", status: "live", media: "real",
+    colors: ["#0b0d2a", "#7c6cff", "#ffd166", "#22c55e"],
+    platforms: ["phone", "tablet"], pills: ["offline", "install", "multi", "noaccount"],
+    tech: ["HTML", "CSS", "JavaScript", "PWA", "WebRTC"], license: "",
+    floats: [2, 3, 5],
+    tagline: { fr: "Le score de la soirée, animé en direct", en: "Game night scores, animated live" },
+    desc: {
+      fr: "Tape +35 et le classement bouge sous tes yeux. Un seul téléphone suffit, ou les autres scannent un QR code pour suivre et proposer leurs points. Champs multiples pour Donjons & Dragons, thèmes, récap à voix haute et titres moqueurs pour le dernier.",
+      en: "Type +35 and watch the ranking move. One phone is enough, or others scan a QR code to follow along and suggest points. Multiple fields for Dungeons & Dragons, themes, a spoken recap and teasing titles for whoever's last."
+    },
+    challenge: {
+      fr: "Relier les téléphones entre eux en direct, sans garder les données de la partie sur un serveur.",
+      en: "Linking the phones together live, without keeping any game data on a server."
+    }
+  },
+  {
     id: "volt", effort: 10, start: "2026-10-29", useful: 7, name: "VOLT Athlete", size: "tall", repo: "Liftrack",
-    live: "https://funappi.github.io/Liftrack/", status: "live", media: "preview",
+    live: "https://funappi.github.io/Liftrack/", status: "live", media: "real",
     colors: ["#14051c", "#e040fb", "#ff4fa3", "#ff9d42"],
     platforms: ["phone"], pills: ["offline", "install", "noaccount"],
     tech: ["React 19", "TypeScript", "Vite", "Tailwind CSS 4", "PWA"], license: "PolyForm NC",
-    floats: [1, 3, 4],
+    floats: [2, 3, 5],
     tagline: { fr: "Ton suivi de musculation dans la poche", en: "Your strength training log, in your pocket" },
     desc: {
-      fr: "Crée tes séances, lance-les en direct et suis ta progression : records, charges maximales, régularité et composition corporelle. Des badges et des défis aident à tenir le rythme.",
-      en: "Build your workouts, run them live and track your progress: records, max loads, streaks and body composition. Badges and challenges help you keep going."
+      fr: "Crée tes séances, lance-les en direct et suis ta progression : records, charges maximales, régularité et composition corporelle. Le nouveau mode course suit distance, durée et chrono au kilomètre, avec ou sans GPS. Des badges et des défis aident à tenir le rythme.",
+      en: "Build your workouts, run them live and track your progress: records, max loads, streaks and body composition. The new running mode tracks distance, time and pace per kilometre, with or without GPS. Badges and challenges help you keep going."
     },
     challenge: {
       fr: "Tout reste sur le téléphone, sans compte, avec une sauvegarde en un fichier pour ne jamais rien perdre.",
@@ -176,11 +210,11 @@ window.APPS = [
     colors: ["#1c0710", "#ff4d6d", "#ffb347", "#ff8fab"],
     platforms: ["desktop", "phone"], pills: ["ai", "install"],
     tech: ["Python", "Flask", "Groq · Llama 3.1", "SQLite", "JavaScript"], license: "PolyForm NC",
-    floats: [2, 4, 5],
-    tagline: { fr: "Le chef IA qui cuisine avec ce que tu as", en: "The AI chef that cooks with what you've got" },
+    floats: [2, 4, 7],
+    tagline: { fr: "Le chef IA qui cuisine avec ce que tu as, ou ce que tu as vu en ligne", en: "The AI chef that cooks with what you've got, or what you saw online" },
     desc: {
-      fr: "Donne tes ingrédients, ton matériel et tes envies : l'IA propose trois idées, puis décline la recette choisie en quatre versions, originale, healthy, protéinée et gourmande. Planning de la semaine et liste de courses inclus.",
-      en: "Give it your ingredients, your kitchen gear and your cravings: the AI suggests three ideas, then turns the one you pick into four versions, original, healthy, high-protein and indulgent. Weekly planner and shopping list included."
+      fr: "Donne tes ingrédients, ton matériel et tes envies : l'IA propose trois idées, puis décline la recette choisie en quatre versions, originale, healthy, protéinée et gourmande. Le mode Internet récupère une recette depuis un lien TikTok, Instagram, YouTube ou un article. Planning de la semaine et liste de courses inclus.",
+      en: "Give it your ingredients, your kitchen gear and your cravings: the AI suggests three ideas, then turns the one you pick into four versions, original, healthy, high-protein and indulgent. Internet mode pulls a recipe from a TikTok, Instagram, YouTube or article link. Weekly planner and shopping list included."
     },
     challenge: {
       fr: "Une IA qui respecte la vraie cuisine : pas de four si tu n'as qu'un airfryer, jamais de lardons dans un tiramisu.",
@@ -239,18 +273,21 @@ window.APPS = [
     }
   },
   {
-    id: "autoplay", effort: 3, start: "2026-11-05", useful: 5, name: "Autoplay", size: "sm", repo: "",
-    live: "", status: "wip", media: "none",
+    id: "autoplay", effort: 5, start: "2026-11-05", useful: 5, name: "Autoplay", size: "sm", repo: "",
+    live: "", status: "wip", media: "preview",
     colors: ["#120a26", "#ff3d6e", "#7c5cff", "#ffd1dc"],
-    platforms: ["browser"], pills: ["extension"],
-    tech: ["JavaScript", "Chrome Extensions"], license: "",
-    floats: [],
+    platforms: ["browser", "phone"], pills: ["extension", "noaccount"],
+    tech: ["JavaScript", "Manifest V3", "Node.js", "Python"], license: "",
+    floats: [3, 5, 4],
     tagline: { fr: "Les épisodes s'enchaînent sans toucher à rien", en: "Episodes play back to back, hands-free" },
     desc: {
-      fr: "Une extension pour Chrome, Edge et Brave qui lance la lecture et passe automatiquement à l'épisode suivant, avec une petite page d'options toute simple.",
-      en: "An extension for Chrome, Edge and Brave that starts playback and moves on to the next episode automatically, with a small, simple options page."
+      fr: "Une extension pour Chrome, Edge, Brave et Firefox qui lance la lecture, saute l'intro et le générique, puis passe à l'épisode suivant. Elle bloque aussi les popups publicitaires et se pilote depuis le téléphone, en scannant un QR code.",
+      en: "An extension for Chrome, Edge, Brave and Firefox that starts playback, skips the intro and credits, then moves on to the next episode. It also blocks ad popups and can be controlled from your phone by scanning a QR code."
     },
-    challenge: null
+    challenge: {
+      fr: "Piloter des lecteurs vidéo enfermés dans les pages d'autres sites, tout en bloquant leurs popups sans gêner les vrais clics.",
+      en: "Controlling video players locked inside other sites' pages while blocking their popups, without getting in the way of real clicks."
+    }
   },
   {
     id: "walkman", effort: 5, start: "2026-10-18", useful: 5, name: "Walkman", size: "sm", repo: "Walkman",
@@ -270,17 +307,20 @@ window.APPS = [
     }
   },
   {
-    id: "boussole", effort: 8, start: "2026-10-27", useful: 8, name: "Boussole", size: "sm", repo: "",
-    live: "", status: "wip", media: "none",
-    colors: ["#04161c", "#2dd4bf", "#fbbf24", "#38bdf8"],
-    platforms: ["phone", "desktop"], pills: ["install", "sync"],
-    tech: ["PWA"], license: "",
-    floats: [],
+    id: "boussole", effort: 10, start: "2026-10-27", useful: 8, name: "Boussole", size: "sm", repo: "",
+    live: "", status: "wip", media: "real",
+    colors: ["#0b1626", "#f5b70a", "#5b8def", "#38bdf8"],
+    platforms: ["phone", "tablet", "desktop"], pills: ["offline", "install", "sync", "ai"],
+    tech: ["JavaScript", "PWA", "Python", "Flask", "SQLite", "GTFS"], license: "",
+    floats: [2, 7, 4],
     tagline: { fr: "Ton tableau de bord, au quotidien comme en voyage", en: "Your dashboard for everyday life and travel" },
     desc: {
-      fr: "Au quotidien : quand partir pour attraper ton bus selon ta position, les horaires de tes restos préférés, les sorties de tes séries et tes objectifs de l'année. En voyage : infos sur le lieu, billets et prix des trajets depuis l'aéroport.",
-      en: "Day to day: when to leave to catch your bus based on where you are, your favourite restaurants' hours, new episodes of your shows and your goals for the year. On a trip: local info, your tickets and fares from the airport."
+      fr: "Au quotidien : quand partir pour attraper ton bus selon ta position, les horaires de tes restos préférés, les sorties de tes séries et tes objectifs de l'année. En voyage : tes billets lus automatiquement, l'heure de départ pour chacun, les formalités et le trajet depuis l'aéroport.",
+      en: "Day to day: when to leave to catch your bus based on where you are, your favourite restaurants' hours, new episodes of your shows and your goals for the year. On a trip: tickets read automatically, when to leave for each one, entry rules and the ride from the airport."
     },
-    challenge: null
+    challenge: {
+      fr: "Donner des départs fiables sans clé d'API : l'appli trouve seule les réseaux de transport du lieu, puis lit leurs horaires officiels et leur temps réel.",
+      en: "Reliable departures with no API key: the app finds the local transit networks by itself, then reads their official timetables and live data."
+    }
   }
 ];
