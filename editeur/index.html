@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Éditeur · Funappi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080f'/%3E%3Cpath d='M32 10l9 6 6 9v14l-6 9-9 6-9-6-6-9V25l6-9z' fill='none' stroke='%23ff7a1a' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%238b7cf6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="editeur.css">
+</head>
+<body>
+
+<!-- Écran verrouillé : rien n'est chargé ni modifiable tant qu'aucune clé valide n'est enregistrée -->
+<main id="verrou" class="verrou">
+  <div class="verrou-box">
+    <p class="mot">funappi</p>
+    <h1>Éditeur du portfolio</h1>
+    <p class="sous">Espace privé. Colle ta clé GitHub pour déverrouiller. Elle reste uniquement dans ce navigateur : jamais dans le code, jamais dans le dépôt.</p>
+    <form id="verrouForm" autocomplete="off">
+      <label for="cle">Clé GitHub (fine-grained personal access token)</label>
+      <div class="ligne">
+        <input id="cle" type="password" spellcheck="false" placeholder="github_pat_…" required>
+        <button class="btn primaire" type="submit" id="verrouBtn">Déverrouiller</button>
+      </div>
+      <p id="verrouMsg" class="msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <details class="aide">
+      <summary>Comment créer la clé, pas à pas</summary>
+      <ol>
+        <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (ou : ta photo en haut à droite → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>).</li>
+        <li><b>Token name</b> : « Éditeur portfolio ». <b>Expiration</b> : 1 an (à l'expiration, l'éditeur te le dira et tu en recréeras une).</li>
+        <li><b>Resource owner</b> : choisis <b>funappi</b> (l'organisation), pas ton compte personnel.</li>
+        <li><b>Repository access</b> : <b>Only select repositories</b> → coche <b>Portfolio</b>.</li>
+        <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b> : <b>Read and write</b>. (<i>Metadata : Read-only</i> s'ajoute tout seul.)</li>
+        <li>Clique <b>Generate token</b>, copie la clé (elle commence par <code>github_pat_</code>) et colle-la ci-dessus. GitHub ne la montre qu'une fois.</li>
+        <li>Si GitHub indique que la clé attend une approbation : va dans l'organisation <b>funappi</b> → <b>Settings</b> → <b>Personal access tokens</b> → <b>Pending requests</b> → <b>Approve</b>.</li>
+      </ol>
+      <p class="note"><b>Pour pré-remplir depuis tes autres dépôts :</b> les dépôts publics se lisent déjà avec cette clé. GitHub applique les mêmes droits à tous les dépôts d'une clé ; pour lire aussi tes dépôts <b>privés</b> sans donner l'écriture partout, crée une 2<sup>e</sup> clé (Resource owner funappi, <b>All repositories</b>, <b>Contents : Read-only</b>) et colle-la dans l'éditeur via « Clés » → « Clé de lecture ».</p>
+    </details>
+  </div>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="haut">
+    <span class="mot">funappi</span><span class="badge">éditeur</span>
+    <span id="etat" class="etat"></span>
+    <div class="haut-actions">
+      <button class="btn fantome" type="button" id="btnCles">Clés</button>
+      <button class="btn fantome" type="button" id="btnOublier">Oublier la clé</button>
+      <a class="btn fantome" id="lienSite" target="_blank" rel="noopener">Voir le site</a>
+      <button class="btn primaire" type="button" id="btnPublier" disabled>Enregistrer et publier</button>
+    </div>
+  </header>
+  <div id="bandeau" class="bandeau" hidden></div>
+  <div class="corps">
+    <aside class="cote">
+      <button class="cote-item" type="button" id="btnGrille"><span class="ico">▦</span> Disposition de la grille</button>
+      <div class="cote-titre"><h2>Projets</h2><button class="btn petit" type="button" id="btnNouveau">+ Nouveau</button></div>
+      <ol id="liste" class="liste"></ol>
+    </aside>
+    <section id="vue" class="vue" aria-live="polite"></section>
+  </div>
+  <footer class="pied">Made by Funappi · Licence PolyForm Noncommercial 1.0.0</footer>
+</div>
+
+<div id="modale" class="modale" hidden>
+  <div class="modale-box" role="dialog" aria-modal="true" aria-labelledby="modaleTitre">
+    <h2 id="modaleTitre"></h2>
+    <div id="modaleCorps"></div>
+    <div id="modaleActions" class="modale-actions"></div>
+  </div>
+</div>
+
+<div id="apercu" class="apercu" hidden>
+  <div class="apercu-barre">
+    <strong id="apercuTitre">Aperçu</strong>
+    <div class="seg" role="group" aria-label="Taille d'écran">
+      <button type="button" data-w="" aria-pressed="true">Ordinateur</button>
+      <button type="button" data-w="820">Tablette</button>
+      <button type="button" data-w="390">Téléphone</button>
+    </div>
+    <span class="apercu-note">Aperçu non publié</span>
+    <button class="btn" type="button" id="apercuFermer">Fermer</button>
+  </div>
+  <div class="apercu-scene"><iframe id="apercuCadre" title="Aperçu du site"></iframe></div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="../js/layout.js"></script>
+<script src="outils.js"></script>
+<script src="github.js"></script>
+<script src="editeur.js"></script>
+</body>
+</html>
