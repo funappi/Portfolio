@@ -279,13 +279,59 @@
         desc: premierParagraphe(readme)
       },
       images,
+      readme,
       notes,
       prive: d.private,
       autreProprietaire: d.owner.login.toLowerCase() !== OWNER
     };
   }
 
+  /* ---------- Robot (GitHub Actions) : captures et vidéo d'une appli en ligne ----------
+     L'éditeur lance le workflow robot.yml, qui dépose son résultat dans une branche robot-<jeton>.
+     Elle est lue puis supprimée. */
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function robot(url, onInfo) {
+    const jeton = Outils.uid().replace(/[^a-z0-9]/g, "").slice(0, 24);
+    const branche = "robot-" + jeton;
+    onInfo("Démarrage du robot…");
+    try { await req("POST", `${R}/actions/workflows/robot.yml/dispatches`, { ref: BRANCH, inputs: { url, jeton } }); }
+    catch (e) {
+      if (e.status === 403) throw new Error("Ta clé GitHub ne peut pas lancer le robot : ajoute-lui la permission « Actions : Read and write » (GitHub → Settings → Personal access tokens), puis réessaie.");
+      if (e.status === 404) throw new Error("Le robot n'est pas encore installé sur la branche main du portfolio, ou ta clé n'a pas la permission « Actions ».");
+      throw new Error(message(e));
+    }
+    const debut = Date.now();
+    let run = null, pret = false;
+    while (Date.now() - debut < 12 * 60000) {
+      await pause(6000);
+      const s = Math.round((Date.now() - debut) / 1000);
+      onInfo(`Le robot ouvre et filme ton appli… ${s} s (compte 2 à 3 minutes)`);
+      try {
+        const l = await req("GET", `${R}/actions/runs?event=workflow_dispatch&per_page=20`);
+        run = l.workflow_runs.find((x) => x.display_title === "Robot " + jeton) || run;
+      } catch (e) { if (e.status && e.status < 500) throw new Error(message(e)); }
+      if (run && run.status === "completed") {
+        if (run.conclusion !== "success") { const err = new Error("Le robot n'a pas réussi à filmer cette adresse (site hors ligne, protégé, ou trop long à charger)."); err.lien = run.html_url; throw err; }
+        pret = true; break;
+      }
+    }
+    if (!pret) throw new Error("Le robot met trop de temps. Réessaie plus tard.");
+    const lire = (f) => req("GET", `${R}/contents/${f}?ref=${branche}`, undefined, { accept: "application/vnd.github.raw", as: "blob" });
+    try {
+      onInfo("Récupération des captures…");
+      const res = JSON.parse(await (await lire("resultat.json")).text());
+      const out = { captures: [], videos: {} };
+      for (const [nom, f] of Object.entries(res.formats)) {
+        for (const c of f.captures) out.captures.push({ format: nom, blob: new Blob([await lire(c)], { type: "image/jpeg" }) });
+        if (f.video) out.videos[nom] = new Blob([await lire(f.video)], { type: "video/mp4" });
+      }
+      return out;
+    } finally { req("DELETE", `${R}/git/refs/heads/${branche}`).catch(() => {}); }
+  }
+
   window.GH = {
+    robot,
+    lireReadme: async (nom) => Outils.b64Texte((await req("GET", `/repos/${OWNER}/${encodeURIComponent(nom)}/readme`, undefined, { token: tkLecture() })).content).slice(0, 14000),
     OWNER, REPO, MAX_FICHIER,
     setCle(k) { cle = k || ""; }, setCleLecture(k) { cleLecture = k || ""; },
     verifier, charger, teteActuelle, changes, publier, listeDepots, lireLien, preremplir, message, ErreurGH

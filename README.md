@@ -10,8 +10,10 @@ Le site est fait en HTML, CSS et JavaScript, sans dépendance ni étape de build
 
 L'éditeur privé est à l'adresse https://funappi.github.io/Portfolio/editeur/ (lien volontairement absent du site, page non indexée).
 
-1. Au premier passage, colle une clé GitHub *fine-grained* (la page explique comment la créer : organisation `funappi`, dépôt `Portfolio`, *Contents : Read and write*). Elle reste uniquement dans ton navigateur ; « Oublier la clé » l'efface.
-2. **+ Nouveau**, puis choisis un dépôt dans la liste ou colle son lien et clique **Pré-remplir** : nom, description, lien du site, technos, licence et captures du README.
+1. Au premier passage, colle une clé GitHub *fine-grained* (la page explique comment la créer : organisation `funappi`, dépôt `Portfolio`, *Contents* et *Actions : Read and write*). Elle reste uniquement dans ton navigateur ; « Oublier la clé » l'efface.
+2. **+ Nouveau**, choisis un dépôt ou colle son lien, puis **Tout faire automatiquement** : l'éditeur lit le dépôt, l'IA écrit les textes FR/EN (clé Groq), le robot photographie et filme l'appli en ligne (`.github/workflows/robot.yml`, 2 à 3 minutes), puis tu coches les captures à garder.
+   - Vidéo : robot par défaut, sinon montage des captures (Chrome ou Edge), sinon « Vidéo en préparation ». Les trois restent au choix dans la fiche.
+   - Une appli qui n'est pas en ligne ne peut pas être filmée : ajoute tes captures, le montage prend le relais.
 3. Ajoute ou remplace l'icône, la vidéo (MP4) et les captures avec les boutons ou en glissant les fichiers depuis l'explorateur. Les images sont réduites dans le navigateur et l'affiche est tirée de la vidéo.
 4. Écris en français, puis **FR → EN** propose l'anglais avec ta clé Groq (menu « Clés »).
 5. **Disposition de la grille** : glisse les cases, choisis leur taille, ou **Mélanger** jusqu'à ce que ça te plaise. La grille ne laisse jamais de trou, sur ordinateur comme sur téléphone (`js/layout.js`).

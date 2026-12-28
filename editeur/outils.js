@@ -189,5 +189,50 @@
     ];
   }
 
-  window.Outils = { Fichiers, blobB64, b64Texte, uid, capture, icone, videoInfos, affiche, couleurs };
+  /* ---------- Montage : diaporama animé fait avec les captures ---------- */
+  const typeMontage = () => typeof MediaRecorder === "undefined" ? "" : ["video/mp4;codecs=avc1.640028", "video/mp4;codecs=avc1.42E01E", "video/mp4"].find((t) => MediaRecorder.isTypeSupported(t)) || "";
+  async function montage(blobs, onInfo) {
+    const type = typeMontage();
+    if (!type) throw new Error("Ce navigateur ne sait pas créer de vidéo MP4 : fais le montage avec Chrome ou Edge à jour.");
+    const imgs = await Promise.all(blobs.slice(0, 6).map(bitmap));
+    const portrait = imgs.filter((i) => hauteur(i) > largeur(i)).length > imgs.length / 2;
+    const W = portrait ? 540 : 1280, H = portrait ? 1168 : 800, PAR = 2600, FONDU = 500;
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d", { alpha: false });
+    const image = (im, alpha, k, sens) => {
+      const iw = largeur(im), ih = hauteur(im);
+      ctx.globalAlpha = alpha;
+      const pose = (ech) => { const w = iw * ech, h = ih * ech; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); };
+      ctx.filter = "blur(28px) brightness(.5)"; pose(Math.max(W / iw, H / ih) * 1.1); ctx.filter = "none";
+      pose(Math.min(W / iw, H / ih) * (sens ? 1 + 0.05 * k : 1.05 - 0.05 * k));
+      ctx.globalAlpha = 1;
+    };
+    const total = PAR * imgs.length;
+    const dessin = (t) => {
+      const i = Math.min(Math.floor(t / PAR), imgs.length - 1), r = t - i * PAR;
+      image(imgs[i], 1, r / PAR, i % 2 === 0);
+      if (r > PAR - FONDU && i + 1 < imgs.length) image(imgs[i + 1], (r - PAR + FONDU) / FONDU, 0, (i + 1) % 2 === 0);
+    };
+    dessin(0);
+    const rec = new MediaRecorder(cv.captureStream(30), { mimeType: type, videoBitsPerSecond: 2500000 });
+    const bouts = [];
+    rec.ondataavailable = (e) => e.data.size && bouts.push(e.data);
+    const fini = new Promise((ok, ko) => { rec.onstop = ok; rec.onerror = () => ko(new Error("Le montage a échoué.")); });
+    rec.start();
+    const t0 = performance.now();
+    await new Promise((ok) => {
+      const h = setInterval(() => {
+        const t = performance.now() - t0;
+        if (t >= total) { clearInterval(h); return ok(); }
+        dessin(t);
+        onInfo && onInfo(t / total);
+      }, 33);
+    });
+    rec.stop();
+    await fini;
+    return new Blob(bouts, { type: "video/mp4" });
+  }
+
+  window.Outils = { montage, Fichiers, blobB64, b64Texte, uid, capture, icone, videoInfos, affiche, couleurs };
 })();
