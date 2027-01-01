@@ -1,0 +1,44 @@
+# Robot de l'éditeur : ouvre une appli en ligne, prend des captures et la filme.
+# Lancé par l'éditeur (/editeur/). Le résultat est déposé dans une branche temporaire
+# « robot-<jeton> » que l'éditeur lit puis supprime. Rien n'est publié sur le site.
+name: Robot captures et vidéo
+run-name: "Robot ${{ inputs.jeton }}"
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "Adresse https de l'appli", required: true, type: string }
+      jeton: { description: "Identifiant de la demande (lettres et chiffres)", required: true, type: string }
+permissions: {}
+jobs:
+  filmer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm install --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.49.1
+        working-directory: robot
+      - run: node robot/filmer.mjs sortie
+        env: { ADRESSE: "${{ inputs.url }}" }
+      - uses: actions/upload-artifact@v4
+        with: { name: sortie, path: sortie, retention-days: 1 }
+  deposer:
+    needs: filmer
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: sortie, path: sortie }
+      - env:
+          JETON: "${{ inputs.jeton }}"
+          GH_TOKEN: "${{ github.token }}"
+        run: |
+          [[ "$JETON" =~ ^[a-z0-9]{8,40}$ ]] || { echo "Jeton invalide"; exit 1; }
+          cd sortie
+          git init -q
+          git -c user.name=robot -c user.email=robot@users.noreply.github.com add -A
+          git -c user.name=robot -c user.email=robot@users.noreply.github.com commit -qm "Captures du robot"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/robot-${JETON}"
