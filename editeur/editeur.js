@@ -200,7 +200,7 @@
   function sortie(baseData, baseIndex) {
     const data = baseData || S.base.data, index = baseIndex || S.base.index;
     const cut = data.indexOf("window.APPS");
-    const n = S.apps.length;
+    const n = S.apps.filter((a) => !a.page).length;
     const prefix = compterMots(data.slice(0, cut), n);
     const apps = S.apps.map(propre);
     const dataTxt = prefix + "window.APPS = [\n" + apps.map(fmtApp).join(",\n") + "\n];\n";

@@ -30,6 +30,8 @@ Tout le texte est dans `js/data.js` :
   - `media` : `real` (vraie vidéo), `preview` (montage de captures en attendant une vidéo) ou `none` (rien encore).
   - `effort` (1 à 10), `start` (date de début) et `useful` (1 à 10) : servent aux tris « Plus chronophage », « Plus récent » et « Plus utile ».
   - `floats` : numéros des captures qui flottent autour de la carte vidéo.
+  - `page` : la case ouvre une page à part au lieu d'un univers (ex. `freeflix/`).
+  - `parent` : la fiche n'a pas de case, elle est présentée dans la page de la case indiquée (ex. Watchlist et Autoplay dans `freeflix`). La page `freeflix/` lit ses textes et captures dans les mêmes fiches.
 
 ## Remplacer ou ajouter une vidéo
 

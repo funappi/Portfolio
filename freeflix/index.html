@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeFlix — Autoplay + Watchlist | Funappi</title>
+<meta name="description" content="Autoplay + Watchlist : catégories, registre et lecture automatique. Deux projets de Funappi.">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="../media/freeflix/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#top"><img src="../media/freeflix/icon.svg" alt="" width="34" height="34"><span>FreeFlix</span></a>
+  <nav id="nav"></nav>
+  <a class="btn ghost" href="../" id="back"></a>
+  <button class="btn ghost" type="button" id="langBtn"></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <video id="heroVideo" muted loop playsinline preload="metadata" poster="../media/freeflix/poster.jpg" src="../media/freeflix/loop.mp4" aria-hidden="true"></video>
+    <div class="hero-txt">
+      <h1>FreeFlix</h1>
+      <p class="sub" id="heroName"></p>
+      <p class="lead" id="heroText"></p>
+      <div class="actions" id="heroActions"></div>
+    </div>
+  </section>
+  <div id="projects"></div>
+</main>
+
+<footer><a href="../" id="backFoot"></a><span>Made by Funappi</span></footer>
+
+<dialog id="box" aria-labelledby="boxClose">
+  <button class="btn ghost close" type="button" id="boxClose"></button>
+  <div id="stage"></div>
+</dialog>
+
+<script src="../js/data.js"></script>
+<script src="../js/media.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

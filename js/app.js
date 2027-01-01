@@ -4,18 +4,23 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const D = document.documentElement;
   const { APPS, UI, MEDIA, PILLS, PLATFORMS, SITE } = window;
-  const N = APPS.length;
+  /* a.page : la case ouvre une page à part. a.parent : la fiche est regroupée dans la page d'une autre case. */
+  const preview = /apercu\.html$/.test(location.pathname);
+  const shown = APPS.filter((a) => !a.parent);
+  const N = shown.filter((a) => !a.page).length;
   const state = { lang: D.lang === "en" ? "en" : "fr", current: null, busy: false, sort: { key: "pick", rev: false } };
   try { const sv = JSON.parse(localStorage.getItem("sort")); if (sv && sv.key) state.sort = sv; } catch (e) {}
   /* Ordre des applis selon le tri choisi (sert aussi pour appli suivante / précédente) */
   function seq() {
     const { key, rev } = state.sort;
-    if (key === "pick") return APPS.slice();
+    if (key === "pick") return shown.slice();
     const v = (a) => (key === "start" ? Date.parse(a.start) : a[key]);
-    const out = APPS.slice().sort((a, b) => v(b) - v(a) || APPS.indexOf(a) - APPS.indexOf(b));
+    const out = shown.slice().sort((a, b) => v(b) - v(a) || APPS.indexOf(a) - APPS.indexOf(b));
     return rev ? out.reverse() : out;
   }
-  const pos = (id) => seq().findIndex((a) => a.id === id);
+  /* Les applis qui ont un univers, pour suivante / précédente */
+  const walk = () => seq().filter((a) => !a.page);
+  const pos = (id) => walk().findIndex((a) => a.id === id);
   const t = (k) => UI[state.lang][k];
   const L = (o) => (o ? o[state.lang] || o.fr : "");
   const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -99,7 +104,7 @@
         ? `<div class="tile-media"><img src="${src(a, "poster.jpg")}" alt="" loading="lazy" decoding="async"></div>`
         : `<div class="tile-soon"><img src="${src(a, "icon.svg")}" alt=""></div>`;
       const status = a.status === "wip" ? `<span class="tile-status">${t("status").wip}</span>` : "";
-      return `<a class="tile ${a.size}" href="#${a.id}" data-id="${a.id}" data-cursor="${esc(t("enter"))}"
+      return `<a class="tile ${a.size}${a.page ? " page" : ""}" href="${a.page || "#" + a.id}" data-id="${a.id}" data-cursor="${esc(t("enter"))}"
         style="--tc0:${a.colors[0]};--tc1:${a.colors[1]};--tc2:${a.colors[2]}" aria-label="${esc(a.name + ", " + L(a.tagline))}">
         ${media}<div class="tile-spot"></div>${status}${metricLabel(a) ? `<span class="tile-metric">${esc(metricLabel(a))}</span>` : ""}
         <div class="tile-body"><img class="tile-icon" src="${src(a, "icon.svg")}" alt="">
@@ -110,7 +115,7 @@
     $$(".tile", grid).forEach((tile) => {
       const a = APPS[idx(tile.dataset.id)];
       tile.addEventListener("click", (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        if (a.page || e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         pending.from = tile;
         location.hash = "#" + a.id;
@@ -167,7 +172,7 @@
   }
 
   function renderUniverse(a) {
-    const list = seq(), i = list.findIndex((x) => x.id === a.id), next = list[(i + 1) % N], m = MEDIA[a.id] || { shots: [] };
+    const list = walk(), i = list.findIndex((x) => x.id === a.id), next = list[(i + 1) % N], m = MEDIA[a.id] || { shots: [] };
     const { ar, portrait } = cardSize(a);
     const nameFs = `min(260px, ${(94 / (a.name.length * 0.56)).toFixed(2)}vw)`;
 
@@ -278,7 +283,7 @@
     const p = Math.min(pull / 420, 1);
     const nx = $(".u-next", uni); if (nx) nx.style.setProperty("--pull", p.toFixed(3));
     veil.style.opacity = p > 0 ? (p * 0.75).toFixed(3) : "";
-    if (p >= 1 && !state.busy) { pull = 0; veil.style.opacity = ""; pending.dir = 1; location.hash = "#" + seq()[(pos(state.current) + 1) % N].id; }
+    if (p >= 1 && !state.busy) { pull = 0; veil.style.opacity = ""; pending.dir = 1; location.hash = "#" + walk()[(pos(state.current) + 1) % N].id; }
   }
   uni.addEventListener("wheel", (e) => {
     if (state.busy) return;
@@ -409,10 +414,16 @@
   function go(dir) {
     if (!state.current || state.busy) return;
     pending.dir = dir;
-    location.hash = "#" + seq()[(pos(state.current) + dir + N) % N].id;
+    location.hash = "#" + walk()[(pos(state.current) + dir + N) % N].id;
   }
 
-  function routeId() { const m = location.hash.match(/^#([\w-]+)$/); return m && idx(m[1]) >= 0 ? m[1] : null; }
+  function routeId() {
+    const m = location.hash.match(/^#([\w-]+)$/), a = m && APPS[idx(m[1])];
+    if (!a || a.page) return null;
+    const group = a.parent && !preview && APPS[idx(a.parent)];
+    if (group && group.page) { location.replace(group.page + "#" + a.id); return null; }
+    return a.id;
+  }
   function syncRoute() {
     if (state.busy) return;
     const id = routeId();

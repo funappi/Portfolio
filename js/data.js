@@ -120,16 +120,29 @@ window.APPS = [
     }
   },
   {
+    id: "freeflix", effort: 6, start: "2026-11-05", useful: 8, name: "Autoplay + Watchlist", size: "big", repo: "",
+    live: "", status: "live", media: "real",
+    colors: ["#1a0305", "#e50914", "#ff5a4d", "#b20710"],
+    platforms: ["browser", "phone", "desktop"], pills: ["extension", "sync"],
+    tech: ["JavaScript", "Manifest V3", "PWA"], license: "",
+    floats: [],
+    page: "freeflix/",
+    tagline: { fr: "Catégories, registre et lecture automatique, assistés par une interface graphique : un Netflix relié à des sites de streaming gratuits", en: "Categories, a watch log and automatic playback, driven by a graphical interface: a Netflix connected to free streaming sites" },
+    desc: { fr: "", en: "" },
+    challenge: null
+  },
+  {
     id: "watchlist", effort: 6, start: "2026-12-22", useful: 8, name: "Watchlist", size: "tall", repo: "watchlist",
     live: "https://funappi.github.io/watchlist/", status: "live", media: "real",
     colors: ["#140c24", "#ffd479", "#e0563f", "#8a5cff"],
     platforms: ["phone", "desktop"], pills: ["install", "noaccount", "sync"],
     tech: ["HTML", "CSS", "JavaScript", "PWA", "AniList", "TVmaze"], license: "",
     floats: [2, 4, 5],
+    parent: "freeflix",
     tagline: { fr: "Tes animés, séries et films, à l'épisode près", en: "Your anime, shows and films, down to the episode" },
     desc: {
-      fr: "Tous tes titres rangés par genre, avec la saison et l'épisode en grand. Un appui et l'épisode est noté. L'appli vérifie en ligne ce qui est en diffusion ou annoncé, et une roue choisit pour toi quand tu ne sais pas quoi regarder.",
-      en: "All your titles sorted by genre, with season and episode in big type. One tap logs an episode. The app checks online what's airing or announced, and a wheel picks for you when you can't decide."
+      fr: "Animés, séries et films rangés par genre, en rangées d'affiches, avec une page complète par catégorie, des filtres et un tri. Chaque fiche garde la saison, l'épisode et ton avis. L'appli signale ce qui est sorti cette semaine, et une roue choisit pour toi quand tu hésites.",
+      en: "Anime, shows and films sorted by genre in poster rows, with a full page per category, filters and sorting. Each title keeps your season, episode and rating. The app flags what came out this week, and a wheel picks for you when you can't decide."
     },
     challenge: {
       fr: "Garder le PC et le téléphone à jour sans serveur : tout passe par un fichier privé que l'extension Autoplay peut aussi remplir.",
@@ -162,8 +175,8 @@ window.APPS = [
     floats: [2, 3, 5],
     tagline: { fr: "Ton suivi de musculation dans la poche", en: "Your strength training log, in your pocket" },
     desc: {
-      fr: "Crée tes séances, lance-les en direct et suis ta progression : records, charges maximales, régularité et composition corporelle. Le nouveau mode course suit distance, durée et chrono au kilomètre, avec ou sans GPS. Des badges et des défis aident à tenir le rythme.",
-      en: "Build your workouts, run them live and track your progress: records, max loads, streaks and body composition. The new running mode tracks distance, time and pace per kilometre, with or without GPS. Badges and challenges help you keep going."
+      fr: "Crée tes séances, lance-les en direct et suis ta progression : records, charges maximales, régularité et composition corporelle. Une séance interrompue se reprend là où tu l'avais laissée. Le nouveau mode course suit distance, durée et chrono au kilomètre, avec ou sans GPS. Des badges et des défis aident à tenir le rythme.",
+      en: "Build your workouts, run them live and track your progress: records, max loads, streaks and body composition. An interrupted workout picks up where you left it. The new running mode tracks distance, time and pace per kilometre, with or without GPS. Badges and challenges help you keep going."
     },
     challenge: {
       fr: "Tout reste sur le téléphone, sans compte, avec une sauvegarde en un fichier pour ne jamais rien perdre.",
@@ -279,10 +292,11 @@ window.APPS = [
     platforms: ["browser", "phone"], pills: ["extension", "noaccount"],
     tech: ["JavaScript", "Manifest V3", "Node.js", "Python"], license: "",
     floats: [3, 5, 4],
+    parent: "freeflix",
     tagline: { fr: "Les épisodes s'enchaînent sans toucher à rien", en: "Episodes play back to back, hands-free" },
     desc: {
-      fr: "Une extension pour Chrome, Edge, Brave et Firefox qui lance la lecture, saute l'intro et le générique, puis passe à l'épisode suivant. Elle bloque aussi les popups publicitaires et se pilote depuis le téléphone, en scannant un QR code.",
-      en: "An extension for Chrome, Edge, Brave and Firefox that starts playback, skips the intro and credits, then moves on to the next episode. It also blocks ad popups and can be controlled from your phone by scanning a QR code."
+      fr: "Une extension pour Chrome, Edge, Brave et Firefox qui lance la lecture, saute l'intro et le générique, puis passe à l'épisode suivant et le note dans Watchlist. Elle bloque aussi les popups publicitaires et se pilote depuis le téléphone, en scannant un QR code.",
+      en: "An extension for Chrome, Edge, Brave and Firefox that starts playback, skips the intro and credits, then moves on to the next episode and logs it in Watchlist. It also blocks ad popups and can be controlled from your phone by scanning a QR code."
     },
     challenge: {
       fr: "Piloter des lecteurs vidéo enfermés dans les pages d'autres sites, tout en bloquant leurs popups sans gêner les vrais clics.",
